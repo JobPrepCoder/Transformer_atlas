@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apps — Transformer Atlas</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:24px}
+.app-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.app-card:hover{border-color:var(--amber)}
+.app-name{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin:0}
+.app-company{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.app-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.app-body{color:#c4cadb;font-size:.92rem}
+.app-why{background:var(--panel2);border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 6px 6px 0;font-size:.87rem;color:var(--muted)}
+.app-why strong{color:var(--ink);display:block;margin-bottom:4px}
+.oneline{font-family:var(--mono);font-size:.78rem;color:var(--teal);margin-top:6px;font-style:italic}
+
+.summary-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.sbar{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.sbar .big{font-family:var(--serif);font-size:2.4rem;font-weight:700;margin-bottom:4px}
+.sbar p{color:var(--muted);margin:0;font-size:.9rem}
+@media(max-width:700px){.summary-bar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.4" stroke="#ffb454" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><circle cx="18" cy="18" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><line x1="8" y1="12" x2="15.7" y2="6.8" stroke="#8b93a7" stroke-width="1.2"/><line x1="8" y1="12" x2="15.7" y2="17.2" stroke="#8b93a7" stroke-width="1.2"/></svg>
+      Transformer Atlas
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="history.html">History</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="components.html">Components</a>
+      <a href="apps.html" class="active">Apps</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:64px 0 40px">
+  <div class="wrap">
+    <span class="eyebrow">App → LLM → Transformer</span>
+    <h1>The apps you use every day, opened up</h1>
+    <p class="lede">Every app below sits on top of a Large Language Model. Every LLM uses a Transformer. Here is which half of the Transformer each one picks — and why that half fits the job.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">The layer beneath</span>
+    <h2>What is an LLM?</h2>
+    <p>A Large Language Model is a neural network trained on massive amounts of text to predict the next token. Through that single objective — what comes next? — it learns grammar, facts, reasoning, and the appearance of understanding. Three words explain the name:</p>
+    <div class="grid cols-3" style="margin-top:18px">
+      <div class="card"><h3 style="color:var(--amber)">Large</h3><p>Billions of parameters, trained on huge text corpora.</p></div>
+      <div class="card"><h3 style="color:var(--teal)">Language</h3><p>Learns grammar, facts, and reasoning patterns from text.</p></div>
+      <div class="card"><h3 style="color:var(--violet)">Model</h3><p>A trained network that maps input text to output text.</p></div>
+    </div>
+    <p class="muted" style="margin-top:16px">The apps are interfaces. The intelligence lives in the LLM behind them — and every modern LLM is built on one architecture: the Transformer.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Summary first</span>
+    <h2>The pattern, in three numbers</h2>
+    <div class="summary-bar">
+      <div class="sbar"><div class="big" style="color:var(--amber)">17</div><p>of 20 apps shown run decoder-only — generate text, one token at a time.</p></div>
+      <div class="sbar"><div class="big" style="color:var(--teal)">1</div><p>encoder-only app — Google Search (BERT era), built for understanding, not generation.</p></div>
+      <div class="sbar"><div class="big" style="color:var(--violet)">2</div><p>multi-model routers — Perplexity and Poe, which route queries to decoder-only LLMs underneath.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Reference table</span>
+    <h2>App → LLM → Transformer type</h2>
+    <table>
+      <tr><th>App</th><th>Company</th><th>LLM</th><th>Type</th></tr>
+      <tr><td>ChatGPT</td><td>OpenAI</td><td>GPT family</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Gemini</td><td>Google</td><td>Gemini family</td><td><span class="pill decoder">Decoder-only*</span></td></tr>
+      <tr><td>Claude</td><td>Anthropic</td><td>Claude family</td><td><span class="pill decoder">Decoder-only*</span></td></tr>
+      <tr><td>Microsoft Copilot</td><td>Microsoft</td><td>GPT (+ in-house)</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Perplexity</td><td>Perplexity</td><td>Multi-model routing</td><td><span class="pill multi">Multi-model</span></td></tr>
+      <tr><td>Meta AI</td><td>Meta</td><td>Llama family</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Grok</td><td>xAI</td><td>Grok family</td><td><span class="pill decoder">Decoder-only*</span></td></tr>
+      <tr><td>DeepSeek</td><td>DeepSeek</td><td>DeepSeek family</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Le Chat</td><td>Mistral AI</td><td>Mistral / Mixtral</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>GitHub Copilot</td><td>GitHub / OpenAI</td><td>Codex / GPT-class</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Pi</td><td>Inflection</td><td>Inflection in-house</td><td><span class="pill decoder">Decoder-only*</span></td></tr>
+      <tr><td>Poe</td><td>Quora</td><td>Many (aggregator)</td><td><span class="pill multi">Multi-model</span></td></tr>
+      <tr><td>Character.AI</td><td>Character.AI</td><td>In-house</td><td><span class="pill decoder">Decoder-only*</span></td></tr>
+      <tr><td>Jasper</td><td>Jasper</td><td>GPT-class (+ own)</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Notion AI</td><td>Notion</td><td>GPT/Claude-class</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Khanmigo</td><td>Khan Academy</td><td>GPT family</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>You.com</td><td>You.com</td><td>Multi-model</td><td><span class="pill multi">Multi-model</span></td></tr>
+      <tr><td>HuggingChat</td><td>Hugging Face</td><td>Open models</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Qwen Chat</td><td>Alibaba</td><td>Qwen family</td><td><span class="pill decoder">Decoder-only</span></td></tr>
+      <tr><td>Google Search (AI Overviews)</td><td>Google</td><td>BERT → Gemini</td><td><span class="pill encoder">Encoder-only</span></td></tr>
+    </table>
+    <p class="muted" style="margin-top:8px;font-size:.82rem">* Closed models: type inferred from autoregressive next-token behavior, not an official published specification.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">App by app</span>
+    <h2>Each app, its task, and why that Transformer part fits</h2>
+    <div class="app-grid">
+
+      <div class="app-card">
+        <div><div class="app-company">OpenAI</div><p class="app-name">ChatGPT</p></div>
+        <div class="app-meta"><span class="pill">GPT family</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">General-purpose conversational assistant — answers questions, writes, codes, brainstorms, and reasons across almost any topic.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Its core job is to generate text one token at a time. A causal decoder stack is exactly built for next-token prediction, which scales to any task phrased as text.</div>
+        <div class="oneline">Generate-anything chat → decoder-only is the natural fit.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Google</div><p class="app-name">Gemini</p></div>
+        <div class="app-meta"><span class="pill">Gemini family</span><span class="pill decoder">Decoder-only*</span></div>
+        <p class="app-body">Multimodal assistant (text, images, audio, code) integrated across Google products like Search, Workspace, and Android.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Despite multimodal inputs, the language side still generates responses autoregressively — placing it in the decoder-only family for text output.</div>
+        <div class="oneline">Multimodal in, text generated out → decoder-only language core.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Anthropic</div><p class="app-name">Claude</p></div>
+        <div class="app-meta"><span class="pill">Claude family</span><span class="pill decoder">Decoder-only*</span></div>
+        <p class="app-body">Conversational assistant known for long-context work, careful reasoning, writing, and coding with a focus on safety.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Claude generates text left-to-right like other chat models. Anthropic hasn't published the exact architecture, so this is inferred from its autoregressive behavior.</div>
+        <div class="oneline">Autoregressive chat → decoder-only family (inferred).</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Microsoft</div><p class="app-name">Microsoft Copilot</p></div>
+        <div class="app-meta"><span class="pill">GPT (+ in-house)</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">AI assistant embedded in Windows, Office, and Edge — drafts documents, summarizes, and answers in-context across apps.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>It produces written output — emails, docs, replies — by generating text, so the underlying GPT models are decoder-only generators.</div>
+        <div class="oneline">Draft & summarize in Office → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Perplexity</div><p class="app-name">Perplexity</p></div>
+        <div class="app-meta"><span class="pill">Multi-model routing</span><span class="pill multi">Multi-model</span></div>
+        <p class="app-body">Answer engine — searches the live web and returns concise, cited answers instead of a list of links.</p>
+        <div class="app-why"><strong>Why multi-model?</strong>Perplexity routes queries to several decoder-only LLMs (its Sonar models plus GPT/Claude/Gemini). The generation models are decoder-only; a routing layer picks among them.</div>
+        <div class="oneline">Cited answers via routing → decoder-only models underneath.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Meta</div><p class="app-name">Meta AI</p></div>
+        <div class="app-meta"><span class="pill">Llama family</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Assistant built into WhatsApp, Instagram, and Messenger for chat, image generation prompts, and quick answers.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Llama is a published decoder-only model — its whole design is next-token prediction, which is why it generates fluent conversational text.</div>
+        <div class="oneline">Social-app chat on Llama → decoder-only (published).</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">xAI</div><p class="app-name">Grok</p></div>
+        <div class="app-meta"><span class="pill">Grok family</span><span class="pill decoder">Decoder-only*</span></div>
+        <p class="app-body">Conversational assistant integrated with X (Twitter), tuned for real-time, current-events answers with a casual tone.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Grok generates replies token by token, placing it in the decoder-only family typical of all current chat LLMs.</div>
+        <div class="oneline">Real-time chat on X → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">DeepSeek</div><p class="app-name">DeepSeek</p></div>
+        <div class="app-meta"><span class="pill">DeepSeek family</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Open chat and reasoning assistant, strong at math and coding, popular for cost-efficient performance.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>DeepSeek's models are published decoder-only Transformers (with mixture-of-experts), generating output autoregressively.</div>
+        <div class="oneline">Reasoning & code → decoder-only (published).</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Mistral AI</div><p class="app-name">Le Chat</p></div>
+        <div class="app-meta"><span class="pill">Mistral / Mixtral</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Fast European assistant for chat, writing, and coding, built on efficient open-weight models.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Mistral/Mixtral are published decoder-only Transformers; Mixtral adds mixture-of-experts but still generates text causally.</div>
+        <div class="oneline">Efficient open chat → decoder-only (published).</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">GitHub / OpenAI</div><p class="app-name">GitHub Copilot</p></div>
+        <div class="app-meta"><span class="pill">Codex / GPT-class</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">AI pair-programmer inside the code editor — autocompletes lines, writes functions, and explains code as you type.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Code completion IS next-token prediction over code. A decoder-only model predicting the next token left-to-right is a perfect match for this task.</div>
+        <div class="oneline">Autocomplete code → decoder-only is literally the task.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Inflection</div><p class="app-name">Pi</p></div>
+        <div class="app-meta"><span class="pill">Inflection in-house</span><span class="pill decoder">Decoder-only*</span></div>
+        <p class="app-body">Personal, emotionally-aware conversational assistant focused on supportive, natural back-and-forth dialogue.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Pi holds flowing conversations by generating each reply token by token — decoder-only, like every other chat assistant.</div>
+        <div class="oneline">Empathetic chat → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Quora</div><p class="app-name">Poe</p></div>
+        <div class="app-meta"><span class="pill">Many (aggregator)</span><span class="pill multi">Multi-model</span></div>
+        <p class="app-body">A single app to chat with many different bots and models (GPT, Claude, Llama and more) side by side.</p>
+        <div class="app-why"><strong>Why multi-model?</strong>Poe is an aggregator — it forwards your message to whichever model you pick. Those underlying models are all decoder-only generators; Poe is the interface layer.</div>
+        <div class="oneline">One app, many models → decoder-only models inside.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Character.AI</div><p class="app-name">Character.AI</p></div>
+        <div class="app-meta"><span class="pill">In-house</span><span class="pill decoder">Decoder-only*</span></div>
+        <p class="app-body">Role-play and persona chat — users talk to fictional or custom characters that stay in voice throughout the conversation.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Staying in character means generating consistent next words conditioned on the persona — a decoder-only generation task.</div>
+        <div class="oneline">Persona role-play → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Jasper</div><p class="app-name">Jasper</p></div>
+        <div class="app-meta"><span class="pill">GPT-class (+ own)</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Marketing copywriting tool — generates ads, blogs, and brand content from short prompts and templates.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Producing long-form copy is pure text generation, so it runs on decoder-only models that continue text from a prompt.</div>
+        <div class="oneline">Marketing copy → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Notion</div><p class="app-name">Notion AI</p></div>
+        <div class="app-meta"><span class="pill">GPT/Claude-class</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Writing assistant inside Notion — drafts, summarizes, and rewrites notes and documents in your workspace.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Drafting and rewriting are generation tasks; the underlying models are decoder-only text generators.</div>
+        <div class="oneline">Draft & rewrite docs → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Khan Academy</div><p class="app-name">Khanmigo</p></div>
+        <div class="app-meta"><span class="pill">GPT family</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">AI tutor that guides students with Socratic questions across math, science, and the humanities.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Tutoring is interactive dialogue — each guiding question is generated token by token, so a decoder-only GPT model fits perfectly.</div>
+        <div class="oneline">Socratic tutoring → decoder-only generation.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">You.com</div><p class="app-name">You.com</p></div>
+        <div class="app-meta"><span class="pill">Multi-model</span><span class="pill multi">Multi-model</span></div>
+        <p class="app-body">AI search assistant that blends web results with chat answers and lets users pick models.</p>
+        <div class="app-why"><strong>Why multi-model?</strong>Like Perplexity, it routes to decoder-only generation models, wrapping them with web retrieval and citations.</div>
+        <div class="oneline">Search + chat → decoder-only models, retrieval-wrapped.</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Hugging Face</div><p class="app-name">HuggingChat</p></div>
+        <div class="app-meta"><span class="pill">Open models</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Free open-source chat interface to community models like Llama, Mistral, and Qwen.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>All the models it serves are published decoder-only Transformers — generation-first by design.</div>
+        <div class="oneline">Open-model chat → decoder-only (published).</div>
+      </div>
+
+      <div class="app-card">
+        <div><div class="app-company">Alibaba</div><p class="app-name">Qwen Chat</p></div>
+        <div class="app-meta"><span class="pill">Qwen family</span><span class="pill decoder">Decoder-only</span></div>
+        <p class="app-body">Multilingual assistant strong in Chinese and English for chat, coding, and reasoning.</p>
+        <div class="app-why"><strong>Why decoder-only?</strong>Qwen models are published decoder-only Transformers that generate responses autoregressively.</div>
+        <div class="oneline">Multilingual chat → decoder-only (published).</div>
+      </div>
+
+      <div class="app-card" style="border-color:var(--teal)">
+        <div><div class="app-company">Google</div><p class="app-name">Google Search (AI Overviews)</p></div>
+        <div class="app-meta"><span class="pill">BERT → Gemini</span><span class="pill encoder">Encoder-only</span></div>
+        <p class="app-body">Understanding your search query and ranking / relating it to web pages — historically powered by BERT.</p>
+        <div class="app-why"><strong>Why encoder-only?</strong>Understanding a query (not generating one) suits an encoder-only model. BERT reads the whole query bidirectionally to grasp intent — the classic encoder-only use case. Generative AI Overviews now add a decoder model on top.</div>
+        <div class="oneline">Understand the query → encoder-only (the BERT case).</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">The takeaway</span>
+    <h2>Same architecture, different half</h2>
+    <p>Almost every app you opened today runs on the same idea — the Transformer — and nearly all pick the decoder-only half. Why the convergence?</p>
+    <div class="grid cols-3" style="margin-top:18px">
+      <div class="card">
+        <span class="pill decoder">Decoder-only</span>
+        <h3>Generate text</h3>
+        <p>The whole chat-app era: ChatGPT, Claude, Gemini, Llama, Grok, Mistral, DeepSeek, and more. Next-token prediction, scaled up.</p>
+      </div>
+      <div class="card">
+        <span class="pill encoder">Encoder-only</span>
+        <h3>Understand text</h3>
+        <p>Search and ranking, classification, semantic matching — the BERT lineage. Sees the whole sentence at once, in both directions.</p>
+      </div>
+      <div class="card">
+        <span class="pill multi">Encoder–Decoder</span>
+        <h3>Transform sequences</h3>
+        <p>Translation and summarization — T5 and the original 2017 Transformer. One sequence goes in, a different sequence comes out.</p>
+      </div>
+    </div>
+    <div class="example-box" style="margin-top:20px">
+      <div class="label">Why decoder-only dominates</div>
+      <p style="margin:0">Next-token prediction is simple, universal, and scales — any task you can write as text, a decoder-only model can learn. That's why the modern LLM era is overwhelmingly decoder-only.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">You've reached the end</span>
+    <h2>From biological neuron to the apps on your phone</h2>
+    <p class="muted">74 years, one big idea: teach a model to predict the next token, let it scale, and it surprises you. Start from the beginning any time.</p>
+    <a class="btn" href="history.html">← Back to the history</a>
+    <a class="btn" href="components.html" style="margin-left:12px">← Back to the components</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Built from "Transformer Concepts" and "Apps to Transformer" source decks. For learning purposes.</div></footer>
+
+</body>
+</html>

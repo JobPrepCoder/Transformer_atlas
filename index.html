@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Transformer — History to Architecture</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.4" stroke="#ffb454" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><circle cx="18" cy="18" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><line x1="8" y1="12" x2="15.7" y2="6.8" stroke="#8b93a7" stroke-width="1.2"/><line x1="8" y1="12" x2="15.7" y2="17.2" stroke="#8b93a7" stroke-width="1.2"/></svg>
+      Transformer Atlas
+    </a>
+    <nav class="links">
+      <a href="index.html" class="active">Home</a>
+      <a href="history.html">History</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="components.html">Components</a>
+      <a href="apps.html">Apps</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">A self-attention reference</span>
+    <h1>The Transformer, from biological neuron to "Attention Is All You Need"</h1>
+    <p class="lede">Seventy-four years of neural network research compressed into one architecture. This site walks through where the Transformer came from, what each component does, how a sentence physically moves through it, and which apps you use today are quietly running one half of it.</p>
+    <a class="btn" href="history.html">Start with the history →</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Four ways in</span>
+    <h2>Pick a starting point</h2>
+    <div class="grid cols-2" style="margin-top:24px">
+
+      <a class="card-link" href="history.html">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>History</h3>
+          <p>From the biological neuron through McCulloch–Pitts, Hebbian learning, the Perceptron, the 1951 SNARC, backpropagation, RNNs and LSTMs, attention, and finally the 2017 Transformer.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="architecture.html">
+        <div class="card">
+          <span class="num">02</span>
+          <h3>Architecture</h3>
+          <p>The full encoder–decoder stack at a glance, and the three flavors every modern model picks from: encoder-only, decoder-only, encoder–decoder.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="components.html">
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Components, step by step</h3>
+          <p>Tokenization → embeddings → positional encoding → Q/K/V → scaled dot-product attention → multi-head attention → Add & Norm → feed-forward → masking → cross-attention → softmax → loss → backprop, traced with one running example.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="apps.html">
+        <div class="card">
+          <span class="num">04</span>
+          <h3>Apps you already use</h3>
+          <p>ChatGPT, Gemini, Claude, Copilot and 16 more — which LLM powers each one, and which half of the Transformer it runs on, and why.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Running example used throughout</span>
+    <h2>"I love AI" → "मुझे AI पसंद है"</h2>
+    <p class="muted" style="max-width:60ch">Every page traces the same English-to-Hindi translation example, so you can follow one sentence's journey from raw text all the way to a trained model's output.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built from "Transformer Concepts" and "Apps to Transformer" source decks. For learning purposes.</div>
+</footer>
+
+</body>
+</html>

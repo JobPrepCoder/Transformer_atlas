@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Components — Transformer Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.4" stroke="#ffb454" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><circle cx="18" cy="18" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><line x1="8" y1="12" x2="15.7" y2="6.8" stroke="#8b93a7" stroke-width="1.2"/><line x1="8" y1="12" x2="15.7" y2="17.2" stroke="#8b93a7" stroke-width="1.2"/></svg>
+      Transformer Atlas
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="history.html">History</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="components.html" class="active">Components</a>
+      <a href="apps.html">Apps</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:64px 0 40px">
+  <div class="wrap">
+    <span class="eyebrow">Step by step</span>
+    <h1>Every component, in the order a sentence meets them</h1>
+    <p class="lede">One example runs through the whole page: translating <strong style="color:var(--amber)">"I love AI"</strong> into <strong style="color:var(--teal)">"मुझे AI पसंद है"</strong>. Three phases: preprocessing happens before the model exists, training teaches it weights, inference is the model actually working.</p>
+    <div style="margin-top:18px">
+      <span class="pill">Phase 1 · Preprocessing</span>
+      <span class="pill">Phase 2 · Training</span>
+      <span class="pill">Phase 3 · Inference</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Phase 1 · Step 1</span>
+    <h2>Tokenization</h2>
+    <p>Tokenization breaks raw text into smaller units — tokens — that the model can look up and process. The simplest case is splitting on words.</p>
+    <div class="example-box">
+      <div class="label">Example</div>
+      <p style="margin:0 0 8px">"I love AI" →</p>
+      <div class="token-row">
+        <span class="token active">I</span><span class="token active">love</span><span class="token active">AI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Phase 1 · Step 2</span>
+    <h2>Special tokens</h2>
+    <p>Before a vocabulary is built, the model reserves a handful of control tokens that aren't ordinary words but carry structural meaning.</p>
+    <table>
+      <tr><th>Token</th><th>Full form</th><th>Purpose</th></tr>
+      <tr><td><span class="token special">PAD</span></td><td>Padding</td><td>Fills empty space so every sequence in a batch is the same length.</td></tr>
+      <tr><td><span class="token special">SOS / BOS</span></td><td>Start / Beginning Of Sequence</td><td>Marks the start of a sentence — the decoder begins generation from this token.</td></tr>
+      <tr><td><span class="token special">EOS</span></td><td>End Of Sequence</td><td>Signals the sentence is finished — the decoder stops as soon as it generates this.</td></tr>
+      <tr><td><span class="token special">UNK</span></td><td>Unknown</td><td>Stands in for any word not present in the vocabulary.</td></tr>
+      <tr><td><span class="token special">CLS</span></td><td>Classification</td><td>Used by BERT-style models to hold a whole-sentence representation.</td></tr>
+      <tr><td><span class="token special">SEP</span></td><td>Separator</td><td>Separates two sentences or sentence parts in the same input.</td></tr>
+      <tr><td><span class="token special">MASK</span></td><td>Mask</td><td>Used in BERT-style training to hide words the model must predict.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Phase 1 · Step 3</span>
+    <h2>Build the vocabulary and assign IDs</h2>
+    <p>Every unique token in the training data gets a fixed integer ID. This mapping is built once and then <strong>frozen</strong> — the exact same table is reused unchanged for both training and inference. The model never rebuilds it.</p>
+    <div class="example-box">
+      <div class="label">Example vocabulary</div>
+      <div class="token-row">
+        <span class="token special">PAD = 0</span>
+        <span class="token special">SOS = 1</span>
+        <span class="token special">EOS = 2</span>
+        <span class="token active">I = 3</span>
+        <span class="token active">love = 4</span>
+        <span class="token active">AI = 5</span>
+        <span class="token">मुझे = 6</span>
+        <span class="token">पसंद = 7</span>
+        <span class="token">है = 8</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Phase 1 · Step 4</span>
+    <h2>Convert to IDs and pad the batch</h2>
+    <p>Sentences become arrays of integers, then every sentence in a batch is padded to the same length with the PAD token so they can be processed together as one tensor.</p>
+    <div class="example-box">
+      <div class="label">Tokens → IDs → padded batch</div>
+      <p style="margin:0">["I","love","AI"] → [3, 4, 5] → padded to length 5 → [3, 4, 5, 0, 0]</p>
+    </div>
+    <table style="margin-top:18px">
+      <tr><th>Sentence</th><th>Length</th><th>Padded</th></tr>
+      <tr><td>I love AI</td><td>3</td><td>[ I, love, AI, PAD, PAD ]</td></tr>
+      <tr><td>Transformers are powerful</td><td>3</td><td>[ Transformers, are, powerful, PAD, PAD ]</td></tr>
+      <tr><td>I like books very much</td><td>5</td><td>[ I, like, books, very, much ]</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Bridge · Phase 1 → Phase 2</span>
+    <h2>The embedding table is created — full of random numbers</h2>
+    <p>When the model itself is built, an embedding table of shape <strong>vocab_size × d_model</strong> (commonly 512) is created and filled with random values. Each token ID is simply a row index into this table — looking up a token's vector takes no computation, it's a direct address.</p>
+    <div class="example-box">
+      <div class="label">Embedding table (vocab_size × 512), before training</div>
+      <table style="margin:0">
+        <tr><th>ID</th><th>Token</th><th>Vector (first few dims)</th></tr>
+        <tr><td>0</td><td><span class="token special">PAD</span></td><td>[ 0.01, -0.03, 0.02, … ]</td></tr>
+        <tr><td>3</td><td><span class="token active">I</span></td><td>[ 0.11, -0.40, 0.33, … ]</td></tr>
+        <tr><td>4</td><td><span class="token active">love</span></td><td>[ 0.90, 0.20, -0.15, … ]</td></tr>
+        <tr><td>5</td><td><span class="token active">AI</span></td><td>[ 0.21, -0.44, 0.89, … ]</td></tr>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:10px">Mathematically identical to multiplying a one-hot vector by the matrix — it just selects one row. These vectors are random at first; <strong>training is what makes them meaningful.</strong></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component</span>
+    <h2>Positional Encoding</h2>
+    <p>Attention has no built-in sense of word order — unlike an RNN, it looks at all tokens at once. Positional encoding injects order back in by adding a fixed pattern of sine and cosine waves, at different frequencies per dimension, to each token's embedding.</p>
+    <div class="formula">PE(pos, 2i) = sin(pos / 10000^(2i/d_model))<br>PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))</div>
+    <p class="muted">Even dimensions use sine, odd dimensions use cosine. The result is added directly to the token embedding before it enters the encoder — so the same word at different positions ends up with a slightly different vector.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · the core idea</span>
+    <h2>Self-Attention: Query, Key, Value</h2>
+    <p>Every token produces three vectors. Think of a library lookup: a <strong style="color:var(--amber)">Query</strong> asks a question, <strong style="color:var(--teal)">Keys</strong> are labels on each book, and <strong style="color:var(--violet)">Values</strong> are the contents retrieved.</p>
+    <div class="grid cols-3" style="margin-top:18px">
+      <div class="card"><h3 style="color:var(--amber)">Q · Query</h3><p>What this token is looking for — "what context do I need?"</p></div>
+      <div class="card"><h3 style="color:var(--teal)">K · Key</h3><p>What each token offers as a label, to be matched against queries.</p></div>
+      <div class="card"><h3 style="color:var(--violet)">V · Value</h3><p>The actual information passed on, once attention weights are decided.</p></div>
+    </div>
+    <p style="margin-top:16px">Each input vector <em>x</em> is multiplied by three separate learned weight matrices:</p>
+    <div class="formula">Q = x · W_Q&nbsp;&nbsp;&nbsp;&nbsp;K = x · W_K&nbsp;&nbsp;&nbsp;&nbsp;V = x · W_V</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · the mechanism</span>
+    <h2>Scaled Dot-Product Attention</h2>
+    <div class="formula">Attention(Q, K, V) = softmax( Q · K^T / √d_k ) · V</div>
+    <div class="steps">
+      <div class="step"><div class="si">1</div><div><h3>Score</h3><p>Dot every Query with every Key (Q·K^T). A high score means high relevance between two tokens.</p></div></div>
+      <div class="step"><div class="si">2</div><div><h3>Scale</h3><p>Divide by √d_k (typically √64 = 8). This keeps dot products from growing huge and saturating softmax.</p></div></div>
+      <div class="step"><div class="si">3</div><div><h3>Softmax</h3><p>Normalize the scores in each row into weights that sum to 1 — the attention distribution.</p></div></div>
+      <div class="step"><div class="si">4</div><div><h3>Weighted sum</h3><p>Multiply those weights by the Values and add them up. Each token becomes a blend of what it attended to.</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="label">Example — "I love AI"</div>
+      <p style="margin:0">"love" attends to both "I" and "AI" — pulling in context from both the subject and the object to build its contextual representation.</p>
+    </div>
+    <p class="muted" style="margin-top:14px"><strong>Why √d_k?</strong> With large dimensions, dot products grow large in magnitude, pushing softmax into regions with tiny gradients. Scaling counteracts this and stabilizes training.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · parallel perspectives</span>
+    <h2>Multi-Head Attention</h2>
+    <p>Instead of running attention once, the model runs 8 attention "heads" in parallel. Each head projects Q, K, V into its own 64-dimensional subspace, attends independently, and the results are concatenated and projected back.</p>
+    <div class="formula">Input (d_model = 512) → 8 heads × d_k = 64 → concatenate (8 × 64 = 512) → linear projection W^O → 512</div>
+    <div class="grid cols-3" style="margin-top:18px">
+      <div class="card"><h3>Different relationships</h3><p>One head may track syntax, another long-range meaning, another nearby words.</p></div>
+      <div class="card"><h3>Richer representation</h3><p>Multiple subspaces capture more than a single attention pass ever could.</p></div>
+      <div class="card"><h3>Same compute budget</h3><p>8 heads of 64 dims cost about the same as one 512-dim head.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · stability</span>
+    <h2>Add &amp; Norm (Residual Connections + Layer Norm)</h2>
+    <div class="formula">output = LayerNorm( x + Sublayer(x) )</div>
+    <div class="two-col">
+      <div>
+        <h3>Residual (skip) connection</h3>
+        <p>The sublayer's input is added back to its output, giving the data a shortcut path around every block. This stops vanishing/exploding gradients and lets signal flow cleanly through very deep stacks.</p>
+      </div>
+      <div>
+        <h3>Layer Normalization</h3>
+        <p>Each token vector is normalized to zero mean and unit variance across its features, then rescaled with a learned gain and bias — keeping activations at a consistent, stable scale at every layer.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">Net effect: preserves information, stabilizes training, and accelerates convergence — used after every attention block and every feed-forward block.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · per-token processing</span>
+    <h2>Position-wise Feed-Forward Network</h2>
+    <p>After attention finishes mixing information <em>between</em> tokens, each token is processed independently by the same small two-layer network — expanding to 2048 dimensions, applying ReLU, then compressing back to 512.</p>
+    <div class="formula">FFN(x) = max(0, x·W₁ + b₁) · W₂ + b₂</div>
+    <div class="example-box">
+      <div class="label">Shape per token</div>
+      <p style="margin:0">512 (input) → 2048 (expand + ReLU) → 512 (compress)</p>
+    </div>
+    <p class="muted" style="margin-top:10px">Attention is mostly linear mixing across tokens; ReLU here is what lets the model learn genuinely non-linear, complex feature transformations — applied identically and independently at every position.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · the two stacks</span>
+    <h2>Encoder vs. Decoder — three different attentions</h2>
+    <div class="grid cols-3" style="margin-top:18px">
+      <div class="card">
+        <span class="pill encoder">Encoder</span>
+        <h3>Self-Attention</h3>
+        <p>Every source token attends to every other source token — fully bidirectional context, since the whole input is known in advance.</p>
+      </div>
+      <div class="card">
+        <span class="pill decoder">Decoder</span>
+        <h3>Masked Self-Attention</h3>
+        <p>A token may only attend to earlier positions. Future tokens are masked out (set to −∞ before softmax) so the model can't cheat by seeing what it's supposed to predict.</p>
+      </div>
+      <div class="card">
+        <span class="pill decoder">Decoder</span>
+        <h3>Cross-Attention</h3>
+        <p>Decoder Queries attend to Encoder Keys &amp; Values — this is the literal mechanism by which the target sentence "reads" the source sentence.</p>
+      </div>
+    </div>
+    <div class="example-box" style="margin-top:18px">
+      <div class="label">The causal mask in action — predicting token 3</div>
+      <div class="token-row">
+        <span class="token special">SOS ✓</span><span class="token active">tok1 ✓</span><span class="token active">tok2 ✓</span><span class="token">tok3 ✕</span><span class="token">tok4 ✕</span>
+      </div>
+      <p class="muted" style="margin-top:8px">✓ visible · ✕ masked (future) — only positions up to and including the current one are visible.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component</span>
+    <h2>Decoder: generating one token at a time</h2>
+    <p>The decoder produces the output sequence autoregressively — one token at a time — using the encoder's output plus everything it has generated so far.</p>
+    <div class="example-box">
+      <div class="label">Example — generating "मुझे AI पसंद है" step by step</div>
+      <div class="token-row">
+        <span class="token special">SOS</span><span class="token">→</span><span class="token active">मुझे</span><span class="token">→</span><span class="token active">AI</span><span class="token">→</span><span class="token active">पसंद</span><span class="token">→</span><span class="token active">है</span><span class="token special">→ EOS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · training technique</span>
+    <h2>Right Shift (Teacher Forcing)</h2>
+    <p>During training, the target sequence is shifted right by one position and fed in as the decoder's input — this lets the decoder learn to predict each token from the ones that came before it, all in a single parallel pass rather than one slow step at a time.</p>
+    <table>
+      <tr><th>Target</th><td>मुझे &nbsp;AI &nbsp;पसंद &nbsp;है &nbsp;<span class="token special" style="margin:0">EOS</span></td></tr>
+      <tr><th>Decoder input</th><td><span class="token special" style="margin:0">SOS</span> &nbsp;मुझे &nbsp;AI &nbsp;पसंद &nbsp;है</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Component · producing output</span>
+    <h2>Output Layer: Linear → Softmax → token</h2>
+    <div class="steps">
+      <div class="step"><div class="si">1</div><div><h3>Decoder output (512-dim)</h3><p>A context-rich vector for each position, the result of everything above.</p></div></div>
+      <div class="step"><div class="si">2</div><div><h3>Linear layer</h3><p>Projects the 512-dim vector up to vocabulary size — one raw score (logit) for every possible token.</p></div></div>
+      <div class="step"><div class="si">3</div><div><h3>Softmax</h3><p>Converts those raw logits into probabilities that sum to 1.</p></div></div>
+      <div class="step"><div class="si">4</div><div><h3>Predicted token</h3><p>The highest-probability token is selected as the output.</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="label">Example — scores → probabilities for the first output token</div>
+      <table style="margin:0">
+        <tr><th>Candidate</th><th>Probability</th></tr>
+        <tr><td>मुझे</td><td>0.85</td></tr>
+        <tr><td>AI</td><td>0.10</td></tr>
+        <tr><td>पसंद</td><td>0.03</td></tr>
+      </table>
+      <p class="muted" style="margin-top:8px">Highest probability wins → "मुझे" is chosen as the first generated token.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Phase 2 · How it's trained</span>
+    <h2>Loss, Backpropagation, and the training loop</h2>
+    <div class="grid cols-2" style="margin-top:18px">
+      <div class="card">
+        <h3>Loss Function</h3>
+        <p>Measures the gap between the model's predicted probability distribution and the true target token. A larger gap means a higher loss — the number training tries to shrink.</p>
+      </div>
+      <div class="card">
+        <h3>Backpropagation</h3>
+        <p>Propagates the prediction error backward through every layer, computing the gradient of the loss with respect to every weight in the network — encoder, decoder, attention, and feed-forward alike.</p>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:10px">
+      <div class="step"><div class="si">1</div><div><h3>Random weights initialized</h3><p>Every weight matrix — embeddings, Q/K/V projections, FFN layers — starts as random noise.</p></div></div>
+      <div class="step"><div class="si">2</div><div><h3>Forward pass to prediction</h3><p>A batch flows through the full encoder–decoder stack to produce predicted probabilities.</p></div></div>
+      <div class="step"><div class="si">3</div><div><h3>Loss, backprop, update</h3><p>Cross-entropy loss is computed, gradients flow backward, and the Adam optimizer nudges every weight to reduce the error — typically with a warm-up then decay of the learning rate.</p></div></div>
+      <div class="step"><div class="si">4</div><div><h3>Repeat over many epochs</h3><p>This cycle runs millions of times until the embedding vectors and attention weights settle into something that actually encodes meaning.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Phase 3 · using the trained model</span>
+    <h2>Inference</h2>
+    <p>At inference time the frozen vocabulary and tokenizer from Phase 1 are reused exactly. The source sentence is encoded once; the decoder then generates output tokens one at a time, feeding each generated token back in as input for the next, until it produces <span class="token special" style="margin:0">EOS</span>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Putting it all together</span>
+    <h2>One token's journey, end to end</h2>
+    <div class="steps">
+      <div class="step"><div class="si">1</div><div><h3>Tokenize &amp; embed</h3><p>Text becomes IDs, IDs become vectors via the embedding table.</p></div></div>
+      <div class="step"><div class="si">2</div><div><h3>Add positional encoding</h3><p>Sine/cosine signals restore a sense of order.</p></div></div>
+      <div class="step"><div class="si">3</div><div><h3>Encoder: self-attention + FFN, × 6</h3><p>Bidirectional context-building, six times over.</p></div></div>
+      <div class="step"><div class="si">4</div><div><h3>Decoder: masked attention + cross-attention, × 6</h3><p>Causal generation that reads the encoder's output.</p></div></div>
+      <div class="step"><div class="si">5</div><div><h3>Linear + Softmax → token</h3><p>One word chosen, fed back in, repeat until EOS.</p></div></div>
+    </div>
+    <div class="grid cols-2" style="margin-top:10px">
+      <ul class="muted">
+        <li>Attention replaces recurrence — full parallelism, no step-by-step bottleneck.</li>
+        <li>Q·K decides <em>where</em> to look; V is <em>what</em> gets passed along.</li>
+        <li>Multi-head = several views of the same sentence at once.</li>
+      </ul>
+      <ul class="muted">
+        <li>Residual + Norm keep very deep stacks trainable.</li>
+        <li>The FFN adds per-token non-linear depth.</li>
+        <li>Masking is what preserves left-to-right, causal generation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Next</span>
+    <h2>See it in the wild</h2>
+    <p class="muted">Every app on the next page is running some version of exactly what you just walked through.</p>
+    <a class="btn" href="apps.html">See the apps using this →</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Built from "Transformer Concepts" and "Apps to Transformer" source decks. For learning purposes.</div></footer>
+
+</body>
+</html>

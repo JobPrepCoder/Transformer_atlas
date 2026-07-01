@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — Transformer Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.4" stroke="#ffb454" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><circle cx="18" cy="18" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><line x1="8" y1="12" x2="15.7" y2="6.8" stroke="#8b93a7" stroke-width="1.2"/><line x1="8" y1="12" x2="15.7" y2="17.2" stroke="#8b93a7" stroke-width="1.2"/></svg>
+      Transformer Atlas
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="history.html" class="active">History</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="components.html">Components</a>
+      <a href="apps.html">Apps</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:64px 0 40px">
+  <div class="wrap">
+    <span class="eyebrow">1943 → 2017</span>
+    <h1>74 years from one neuron to "Attention Is All You Need"</h1>
+    <p class="lede">The Transformer didn't appear from nowhere. It's the end of a long chain: biological inspiration → trainable units → learning rules → deep stacks → memory → attention. Amber markers below are the turning points; teal markers are the steps in between.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="timeline">
+
+      <div class="tl-item milestone">
+        <div class="tl-year">Origin</div>
+        <div class="tl-title">Biological Neuron — the human brain</div>
+        <p>The entire field starts as an attempt to copy one idea: a brain cell takes many weighted inputs, sums them, and fires a signal if the total clears a threshold. Every artificial neuron since is a simplification of this.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">1943</div>
+        <div class="tl-title">McCulloch–Pitts Artificial Neuron</div>
+        <p>Warren McCulloch and Walter Pitts proposed the first mathematical model of a neuron: binary inputs, fixed weights, a threshold, and an on/off output. It proved that networks of simple units could in principle compute logical functions.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1949</div>
+        <div class="tl-title">Hebbian Learning</div>
+        <p>Donald Hebb's rule — "neurons that fire together, wire together" — gave neurons a way to strengthen connections based on correlated activity. It's the conceptual seed of every learning rule that followed.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">1951</div>
+        <div class="tl-title">SNARC — the first neural network machine</div>
+        <p>Marvin Minsky (with Dean Edmonds) built the Stochastic Neural Analog Reinforcement Calculator: roughly 40 artificial neurons wired from vacuum tubes, motors, and clutches, that learned via reinforcement to navigate a simulated maze. It was the first physical implementation of a learning neural network — proof that Hebbian-style learning could run in hardware, not just on paper.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">1957</div>
+        <div class="tl-title">Rosenblatt Perceptron</div>
+        <p>Frank Rosenblatt built the first trainable neural network: weights adjusted automatically from labeled examples using an error-correction rule. This made "training" a concrete, repeatable procedure for the first time.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1960</div>
+        <div class="tl-title">ADALINE / MADALINE</div>
+        <p>Bernard Widrow and Ted Hoff introduced the LMS (least mean squares) learning rule — a smoother, gradient-based way to adjust weights that became the ancestor of modern gradient descent.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1962</div>
+        <div class="tl-title">Rosenblatt discusses multilayer perceptrons</div>
+        <p>Stacking perceptrons into layers was proposed as a way past the single-layer perceptron's limits — but nobody yet had a working algorithm to train the hidden layers.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">1969</div>
+        <div class="tl-title">Minsky & Papert expose the limits</div>
+        <p>Their book "Perceptrons" proved a single-layer perceptron cannot learn functions like XOR. The result was technically narrow but socially huge: funding and interest in neural networks collapsed for over a decade — the first "AI winter."</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1970</div>
+        <div class="tl-title">Seppo Linnainmaa — reverse-mode automatic differentiation</div>
+        <p>The mathematical technique that backpropagation is built on — efficiently computing exact derivatives through a chain of computations — was published, years before anyone applied it to neural networks.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1974</div>
+        <div class="tl-title">Paul Werbos proposes backpropagation</div>
+        <p>Werbos's PhD thesis applied reverse-mode differentiation to multilayer neural networks — the first proposal of backpropagation as a training method, though it went largely unnoticed at the time.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">1986</div>
+        <div class="tl-title">Rumelhart, Hinton & Williams popularize backpropagation</div>
+        <p>Their paper made backpropagation practical and visible, ending the AI winter. Multilayer networks could finally be trained end-to-end — this is the algorithm every Transformer is still trained with today.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1986</div>
+        <div class="tl-title">Recurrent Neural Networks (RNN)</div>
+        <p>RNNs introduced a loop: a hidden state carried forward from one time step to the next, giving networks a notion of memory across a sequence — essential for language.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1986</div>
+        <div class="tl-title">Jordan Network</div>
+        <p>An early recurrent architecture that fed the network's own output back in as context for the next step.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1990</div>
+        <div class="tl-title">Elman Network</div>
+        <p>A simpler, very influential recurrent design that fed the hidden state (rather than the output) back in — the standard "simple RNN" still taught today.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1990</div>
+        <div class="tl-title">Backpropagation Through Time (BPTT)</div>
+        <p>Backpropagation was extended to "unroll" a recurrent network across time steps, allowing RNNs to be trained — but the deeper the unrolling, the harder training became.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">—</div>
+        <div class="tl-title">Vanishing / exploding gradient problem</div>
+        <p>In deep or long-unrolled networks, gradients shrink toward zero or blow up as they propagate backward, making it nearly impossible to learn long-range dependencies. This bottleneck shaped the next decade of architecture design.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">1997</div>
+        <div class="tl-title">LSTM — Long Short-Term Memory</div>
+        <p>Hochreiter & Schmidhuber's gated memory cell let RNNs preserve information over long sequences, directly addressing the vanishing gradient problem. LSTMs became the dominant sequence model for the next ~17 years.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2003</div>
+        <div class="tl-title">Neural Probabilistic Language Model</div>
+        <p>Bengio et al. learned dense vector representations for words as part of a language model — the beginning of neural word embeddings, replacing sparse one-hot representations.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2013</div>
+        <div class="tl-title">Word2Vec</div>
+        <p>Mikolov et al. made word embeddings fast, simple, and strikingly good at capturing semantic relationships ("king − man + woman ≈ queen"), and made embeddings standard practice.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2014</div>
+        <div class="tl-title">Sequence-to-Sequence (Encoder–Decoder)</div>
+        <p>Sutskever et al. showed one RNN could encode a whole input sequence into a vector, and a second RNN could decode it into an output sequence — the architecture pattern the Transformer would later inherit and reshape.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2014</div>
+        <div class="tl-title">GRU — Gated Recurrent Unit</div>
+        <p>Cho et al. proposed a simplified gating mechanism that captured most of the LSTM's benefit with fewer parameters.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">2014</div>
+        <div class="tl-title">Bahdanau Attention</div>
+        <p>Instead of squeezing a whole sentence into one fixed vector, the decoder learned to "look back" at different encoder positions for each output word. This is the direct conceptual ancestor of self-attention.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2015</div>
+        <div class="tl-title">Global / Local Attention (Luong)</div>
+        <p>Luong et al. refined and simplified attention scoring, making it faster and more widely adopted in translation systems.</p>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-year">2017</div>
+        <div class="tl-title">The Transformer — "Attention Is All You Need"</div>
+        <p>Vaswani et al. removed recurrence entirely. If attention could find the relevant context on its own, a network didn't need to process tokens one at a time — it could attend to an entire sequence in parallel. That single change unlocked the scale that powers every major LLM today.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Next</span>
+    <h2>See what came out the other end</h2>
+    <p class="muted">Now look at the architecture that resulted — encoder, decoder, and the three ways modern models use it.</p>
+    <a class="btn" href="architecture.html">View the architecture →</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Built from "Transformer Concepts" and "Apps to Transformer" source decks. For learning purposes.</div></footer>
+
+</body>
+</html>

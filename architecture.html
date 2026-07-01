@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture — Transformer Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.4" stroke="#ffb454" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><circle cx="18" cy="18" r="2.4" stroke="#5ad1c7" stroke-width="1.6"/><line x1="8" y1="12" x2="15.7" y2="6.8" stroke="#8b93a7" stroke-width="1.2"/><line x1="8" y1="12" x2="15.7" y2="17.2" stroke="#8b93a7" stroke-width="1.2"/></svg>
+      Transformer Atlas
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="history.html">History</a>
+      <a href="architecture.html" class="active">Architecture</a>
+      <a href="components.html">Components</a>
+      <a href="apps.html">Apps</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:64px 0 40px">
+  <div class="wrap">
+    <span class="eyebrow">The 2017 design</span>
+    <h1>The complete architecture, at a glance</h1>
+    <p class="lede">An encoder stack and a decoder stack, each repeated six times, connected by one bridge: cross-attention. Everything on the components page is a zoom-in on one block below.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Full stack</span>
+    <h2>Encoder ×6 and Decoder ×6</h2>
+    <div class="two-col" style="margin-top:24px">
+
+      <div class="stack">
+        <h3 style="color:var(--teal)">Encoder <span class="muted">× 6</span></h3>
+        <div class="block">Input Embedding</div>
+        <div class="arrow-down">+</div>
+        <div class="block alt">Positional Encoding</div>
+        <div class="arrow-down">↓</div>
+        <div class="block">Multi-Head Self-Attention</div>
+        <div class="arrow-down">↓</div>
+        <div class="block alt">Add &amp; Norm</div>
+        <div class="arrow-down">↓</div>
+        <div class="block">Feed-Forward Network</div>
+        <div class="arrow-down">↓</div>
+        <div class="block alt">Add &amp; Norm</div>
+      </div>
+
+      <div class="stack">
+        <h3 style="color:var(--amber)">Decoder <span class="muted">× 6</span></h3>
+        <div class="block">Output Embedding (shifted right)</div>
+        <div class="arrow-down">+</div>
+        <div class="block alt">Positional Encoding</div>
+        <div class="arrow-down">↓</div>
+        <div class="block">Masked Multi-Head Attention</div>
+        <div class="arrow-down">↓</div>
+        <div class="block alt">Add &amp; Norm</div>
+        <div class="arrow-down">↓</div>
+        <div class="block">Cross-Attention (enc → dec)</div>
+        <div class="arrow-down">↓</div>
+        <div class="block alt">Add &amp; Norm</div>
+        <div class="arrow-down">↓</div>
+        <div class="block">Feed-Forward Network</div>
+        <div class="arrow-down">↓</div>
+        <div class="block alt">Add &amp; Norm</div>
+      </div>
+
+    </div>
+    <div class="arrow-down" style="margin-top:10px">↓ decoder output ↓</div>
+    <div class="block" style="max-width:420px;margin:0 auto;text-align:center;justify-content:center">Linear → Softmax → Probabilities</div>
+    <p class="muted" style="text-align:center;margin-top:10px;font-size:.85rem">The encoder's final output feeds into every decoder layer's cross-attention block.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Three ways to use it</span>
+    <h2>The 2017 Transformer had two halves. Modern models pick the half that fits.</h2>
+    <div class="grid cols-3" style="margin-top:24px">
+      <div class="card">
+        <span class="pill encoder">Encoder-only</span>
+        <h3>Understanding</h3>
+        <p>Bidirectional — reads the whole input at once, in both directions. Built for classification, search relevance, and comprehension.</p>
+        <p class="muted">e.g. BERT</p>
+      </div>
+      <div class="card">
+        <span class="pill decoder">Decoder-only</span>
+        <h3>Generating</h3>
+        <p>Causal (masked) — sees only past tokens, never the future. Built for producing text one token at a time.</p>
+        <p class="muted">e.g. GPT, Claude, Llama</p>
+      </div>
+      <div class="card">
+        <span class="pill multi">Encoder–Decoder</span>
+        <h3>Transforming</h3>
+        <p>Both halves, joined by cross-attention. Built for turning one sequence into a different sequence.</p>
+        <p class="muted">e.g. T5, the original Transformer</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:18px">The key insight: almost every consumer chat app is <strong style="color:var(--amber)">decoder-only</strong> — because its job is to generate the next word, over and over, forever.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Next</span>
+    <h2>Open up each block</h2>
+    <p class="muted">Now walk through what's actually happening inside each layer — tokenization, embeddings, attention math, and training — with one sentence followed end to end.</p>
+    <a class="btn" href="components.html">Step through the components →</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Built from "Transformer Concepts" and "Apps to Transformer" source decks. For learning purposes.</div></footer>
+
+</body>
+</html>
